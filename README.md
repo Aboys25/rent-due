@@ -1,5 +1,7 @@
 # Rent Due — the LP break-even stress test
 
+**[Live demo](https://aboys25.github.io/rent-due/) · [Demo video (under 3 minutes)](https://www.youtube.com/watch?v=N9tDWdqDGMM) · No wallet, no key, no login.** The demo reads one labelled snapshot (2026-12-11T10:28:38Z); every number on the page can be recomputed from it with the CLI below.
+
 **A Solana pool can triple and still leave its liquidity provider behind.
 Rent Due sends the bill.**
 
