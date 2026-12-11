@@ -1,0 +1,369 @@
+{
+  "project": "Rent Due \u2014 the LP break-even stress test",
+  "target_seconds": 146,
+  "max_seconds": 150,
+  "snapshot": "2026-12-11T10:28:38Z",
+  "source": "docs/data.json via rentdue.py (generated, not hand-typed)",
+  "format": "16:9 1920x1080 Remotion motion; real bars/UI, no static slideshow, no scene still >4s",
+  "voice": "energetic, clear, short sentences; backsound under voice; captions per phrase",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 16,
+      "title": "The pool tripled. The rent was not paid.",
+      "narration": "This Solana pool tripled in a day. Poppy, priced in SOL, up two hundred and fourteen percent, over a million dollars reported. An APR page would put it in lights. Its LP still lost to doing nothing.",
+      "on_screen": [
+        "Poppy / SOL \u00b7 PumpSwap",
+        "+213.99% in 24h",
+        "$1,067,440 reported volume",
+        "$54,098 reserve",
+        "RENT DUE"
+      ],
+      "motion": "Kinetic price line from real 15m bars drawing left-to-right, +213.99% counting up with spring easing; volume bars rise under it; hard cut to a paper rent bill slamming in, stamp RENT DUE. No static frame >2s.",
+      "image": "assets/hero.png",
+      "data": {
+        "pool": "Poppy / SOL",
+        "dex": "pumpswap",
+        "address": "GR2Fb1RPzX6xqwFEx1TF3hNAuckDhxvG21Vqf2yNz5JL",
+        "window": "24h",
+        "bars": 96,
+        "r": 3.1398774321345155,
+        "relative_change_pct": 213.98774321345155,
+        "capital_usd": 1000,
+        "reserve_usd": 54097.5221,
+        "share": 0.018149636533291574,
+        "hodl_usd": 2069.9387160672577,
+        "lp_no_fees_usd": 1771.969929805389,
+        "il_usd": 297.9687862618687,
+        "rent_due_usd": 297.9687862618687,
+        "reported_volume_usd": 1067439.79,
+        "break_even_fee_pct": 1.5380110372476827,
+        "scenario_fee_pct": 0.25,
+        "fees_usd": 48.434110524182714,
+        "net_vs_hodl_usd": -249.53467573768597,
+        "reported_volume_required_usd": 6566936.714469395,
+        "turnover_per_day": 19.731768638623098,
+        "turnover_flag": "amber"
+      }
+    },
+    {
+      "id": "the-null",
+      "start": 16,
+      "end": 32,
+      "title": "Why there is no APR here",
+      "narration": "We looked for pool fees first. Thirty Solana pools, eight DEXes, CoinGecko onchain data. The fee field: null. Thirty out of thirty. Any APR on that is a guess times un-audited volume. So we inverted the question.",
+      "on_screen": [
+        "30 Solana pools \u00b7 8 DEXes \u00b7 157 CoinGecko calls",
+        "pool_fee_percentage: null \u2014 30/30",
+        "No guessed APR. Ever."
+      ],
+      "motion": "Grid of 30 pool rows cascading in, fee column flipping to null row by row, counter 0/30 -> 30/30; an APR number starts to render then is crossed out and replaced by a bill.",
+      "image": null,
+      "data": {
+        "pools": 30,
+        "dexes": 8,
+        "calls": 157,
+        "fee_percentage_null": 30,
+        "snapshot": "2026-12-11T10:28:38Z"
+      }
+    },
+    {
+      "id": "the-bill",
+      "start": 32,
+      "end": 54,
+      "title": "The statement of rent",
+      "narration": "One thousand dollars into Poppy, full range. Just holding: two thousand and seventy. The LP position before fees: one thousand seven hundred and seventy-two. The gap is the rent due: two hundred and ninety-eight dollars. Paying it needed a one point five four percent fee, believing every reported dollar. At a quarter percent? Forty-eight dollars back. Still two hundred and fifty behind.",
+      "on_screen": [
+        "Deposit $1,000",
+        "Just held $2,069.94",
+        "LP before fees $1,771.97",
+        "RENT DUE $297.97",
+        "Break-even fee 1.5380%",
+        "At 0.25%: fees $48.43 \u00b7 net \u2212$249.53"
+      ],
+      "motion": "Bill rows type/print in one by one synced to narration, two outcome bars racing (HODL vs LP), gap between them highlights and becomes the rent line; break-even fee meter sweeps to 1.5380% while 0.25% marker sits far left.",
+      "image": "assets/hero.png",
+      "data": {
+        "r": 3.1398774321345155,
+        "relative_change_pct": 213.98774321345155,
+        "capital_usd": 1000,
+        "reserve_usd": 54097.5221,
+        "share": 0.018149636533291574,
+        "hodl_usd": 2069.9387160672577,
+        "lp_no_fees_usd": 1771.969929805389,
+        "il_usd": 297.9687862618687,
+        "rent_due_usd": 297.9687862618687,
+        "reported_volume_usd": 1067439.79,
+        "break_even_fee_pct": 1.5380110372476827,
+        "scenario_fee_pct": 0.25,
+        "fees_usd": 48.434110524182714,
+        "net_vs_hodl_usd": -249.53467573768597,
+        "reported_volume_required_usd": 6566936.714469395,
+        "turnover_per_day": 19.731768638623098,
+        "turnover_flag": "amber"
+      }
+    },
+    {
+      "id": "stress",
+      "start": 54,
+      "end": 76,
+      "title": "How much do you have to believe?",
+      "narration": "Now stress it. The fee is your scenario, never our guess. Volume gets a haircut: some may be wash, routed elsewhere, or not yours. Believe half, the break-even doubles. A tenth, and it is fifteen point four percent. A lease that only works at full belief is telling you something.",
+      "on_screen": [
+        "Believe 100% \u2192 1.5380%",
+        "50% \u2192 3.0760%",
+        "25% \u2192 6.1520%",
+        "10% \u2192 15.3801%",
+        "+ one-sided costs \u2192 rent $335.14"
+      ],
+      "motion": "Live UI capture or faithful Remotion rebuild: haircut dial steps 100/50/25/10, break-even number rolls up each step, fee slider drags, one-sided toggle flips and bill total re-stamps. Cursor visible, deliberate moves.",
+      "image": "assets/stress.png",
+      "data": {
+        "haircuts": [
+          {
+            "haircut": 1.0,
+            "break_even_fee_pct": 1.5380110372476827,
+            "fees_usd": 48.434110524182714,
+            "net_vs_hodl_usd": -249.53467573768597,
+            "reported_volume_required_usd": 6566936.714469395
+          },
+          {
+            "haircut": 0.5,
+            "break_even_fee_pct": 3.0760220744953655,
+            "fees_usd": 24.217055262091357,
+            "net_vs_hodl_usd": -273.7517309997773,
+            "reported_volume_required_usd": 13133873.42893879
+          },
+          {
+            "haircut": 0.25,
+            "break_even_fee_pct": 6.152044148990731,
+            "fees_usd": 12.108527631045678,
+            "net_vs_hodl_usd": -285.860258630823,
+            "reported_volume_required_usd": 26267746.85787758
+          },
+          {
+            "haircut": 0.1,
+            "break_even_fee_pct": 15.380110372476826,
+            "fees_usd": 4.843411052418272,
+            "net_vs_hodl_usd": -293.1253752094504,
+            "reported_volume_required_usd": 65669367.14469394
+          }
+        ],
+        "one_sided": {
+          "entry_cost_usd": 9.074818266645789,
+          "exit_cost_usd": 28.100107214680293,
+          "rent_due_usd": 335.14371174319473,
+          "break_even_fee_pct": 1.7298950477053796,
+          "net_vs_hodl_usd": -286.70960121901203
+        }
+      }
+    },
+    {
+      "id": "orca",
+      "start": 76,
+      "end": 94,
+      "title": "Boring can be cheap",
+      "narration": "Not an anti-LP sermon, though. SOL USDC on Orca, seven days, SOL down fourteen percent. Ten thousand dollars owes twenty-eight dollars of rent. Break-even: five thousandths of a percent. Some leases are cheap. Now you can tell which.",
+      "on_screen": [
+        "SOL / USDC \u00b7 Orca \u00b7 7d",
+        "SOL \u221214.34% \u00b7 $734,336,228 reported",
+        "Rent on $10,000: $27.73",
+        "Break-even 0.00535%",
+        "7.41\u00d7/day \u00b7 no flag"
+      ],
+      "motion": "Tone shift: calm deep pool, slow bars, small rent line next to a tall fees bar; haircut dial cranks down and the bill stays green/paid. Stamp: RENT COVERED (scenario, not a promise).",
+      "image": "assets/evidence.png",
+      "data": {
+        "pool": "SOL / USDC",
+        "dex": "orca",
+        "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+        "window": "7d",
+        "bars": 168,
+        "r": 0.856593981824568,
+        "relative_change_pct": -14.340601817543197,
+        "capital_usd": 10000,
+        "reserve_usd": 14156994.021,
+        "share": 0.000705866042237105,
+        "hodl_usd": 9282.96990912284,
+        "lp_no_fees_usd": 9255.236257516974,
+        "il_usd": 27.733651605865816,
+        "rent_due_usd": 27.733651605865816,
+        "reported_volume_usd": 734336227.91,
+        "break_even_fee_pct": 0.005350443864100793,
+        "scenario_fee_pct": 0.05,
+        "fees_usd": 259.17150343307816,
+        "net_vs_hodl_usd": 231.43785182721234,
+        "reported_volume_required_usd": 78580495.29615961,
+        "turnover_per_day": 7.410130657687751,
+        "turnover_flag": "ok"
+      }
+    },
+    {
+      "id": "flag",
+      "start": 94,
+      "end": 110,
+      "title": "Same pair, different landlords",
+      "narration": "Same pair, six DEXes. HumidiFi reports thirty-three point six million through a ninety-six thousand dollar reserve. Three hundred and fifty times a day. Red flag. Believe it all, and the model prints eight hundred and sixty-five dollars of fees on a thousand. That number is the warning.",
+      "on_screen": [
+        "SOL/USDC on 6 DEXes",
+        "HumidiFi: $33,592,752 through $96,041",
+        "349.8\u00d7/day \u2014 RED FLAG (heuristic)",
+        "Believe it all at 0.25%? $865.43 fees on $1,000"
+      ],
+      "motion": "Comparison table builds row by row sorted by reserve, turnover bars grow; HumidiFi bar bursts past scale, red flag stamp, haircut dial appears beside it. Heuristic label stays on screen.",
+      "image": "assets/compare.png",
+      "data": {
+        "humidifi": {
+          "address": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+          "window": "24h",
+          "r": 0.9612436858682005,
+          "relative_change_pct": -3.8756314131799474,
+          "capital_usd": 1000,
+          "reserve_usd": 96040.9663,
+          "share": 0.010304926240207894,
+          "hodl_usd": 980.6218429341003,
+          "lp_no_fees_usd": 980.4303574799184,
+          "il_usd": 0.19148545418192953,
+          "rent_due_usd": 0.19148545418192953,
+          "reported_volume_usd": 33592752.07,
+          "break_even_fee_pct": 5.5315305716804934e-05,
+          "scenario_fee_pct": 0.25,
+          "fees_usd": 865.4270807173526,
+          "net_vs_hodl_usd": 865.2355952631707,
+          "reported_volume_required_usd": 7432.773402483527,
+          "turnover_per_day": 349.7752403392884,
+          "turnover_flag": "red"
+        },
+        "sol_usdc_24h_1000": [
+          {
+            "dex": "orca",
+            "reserve_usd": 14156994.021,
+            "reported_volume_usd": 62161009.09,
+            "il_usd": 0.18822495552728924,
+            "break_even_fee_pct": 0.004287072932004668,
+            "turnover_per_day": 4.390833887320465,
+            "turnover_flag": "ok"
+          },
+          {
+            "dex": "raydium-clmm",
+            "reserve_usd": 4579867.9286,
+            "reported_volume_usd": 13196409.61,
+            "il_usd": 0.18077850676036178,
+            "break_even_fee_pct": 0.00627536192246718,
+            "turnover_per_day": 2.881395231419687,
+            "turnover_flag": "ok"
+          },
+          {
+            "dex": "meteora",
+            "reserve_usd": 2408211.0708,
+            "reported_volume_usd": 11099995.62,
+            "il_usd": 0.19602421432568917,
+            "break_even_fee_pct": 0.00425462967253245,
+            "turnover_per_day": 4.609228715285582,
+            "turnover_flag": "ok"
+          },
+          {
+            "dex": "pancakeswap-v3-solana",
+            "reserve_usd": 544211.6506,
+            "reported_volume_usd": 3647974.27,
+            "il_usd": 0.19101887872932366,
+            "break_even_fee_pct": 0.002854891796366091,
+            "turnover_per_day": 6.703227073470521,
+            "turnover_flag": "ok"
+          },
+          {
+            "dex": "zerofi",
+            "reserve_usd": 420235.7723,
+            "reported_volume_usd": 1137670.44,
+            "il_usd": 0.19006610242297484,
+            "break_even_fee_pct": 0.007037419504561683,
+            "turnover_per_day": 2.7072194110782033,
+            "turnover_flag": "ok"
+          },
+          {
+            "dex": "humidifi",
+            "reserve_usd": 96040.9663,
+            "reported_volume_usd": 33592752.07,
+            "il_usd": 0.19148545418192953,
+            "break_even_fee_pct": 5.5315305716804934e-05,
+            "turnover_per_day": 349.7752403392884,
+            "turnover_flag": "red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drained",
+      "start": 110,
+      "end": 126,
+      "title": "The exhibit we did not plan",
+      "narration": "This one drained while we built. SCHRO SOL: about a hundred and fifty-nine thousand in reserve at ten ten UTC. Eighteen minutes later, zero point zero zero five eight dollars. We kept it in. The engine refuses to invent a break-even for an empty pool.",
+      "on_screen": [
+        "SCHRO / SOL \u00b7 created 07:20:10Z",
+        "~10:10Z  $159,386",
+        "10:28:38Z  $0.0058",
+        "REFUSED: reserve under $1"
+      ],
+      "motion": "Reserve gauge draining in real time against a UTC clock 10:10 -> 10:28, bars still printing volume; bill form tries to fill, then a REFUSED stamp. Quiet beat, no music swell.",
+      "image": "assets/drained.png",
+      "data": {
+        "pool": "SCHRO / SOL",
+        "dex": "pumpswap",
+        "address": "4VYczzu1oryPPrRHKeT5aWykNNQZo7rCNZ9SHLqtCqD6",
+        "pool_created_at": "2026-12-11T07:20:10Z",
+        "reserve_usd_snapshot": 0.0058,
+        "volume_h24_usd": 16281911.6480946,
+        "tx_h24": 43173,
+        "reserve_observed_before_usd": 159386,
+        "observed_before_note": "~10:10Z during build, verified with a separate CoinGecko call; NOT in data.json (snapshot holds $0.0058)",
+        "engine_rule": "refuse reserve < $1"
+      }
+    },
+    {
+      "id": "fine-print",
+      "start": 126,
+      "end": 138,
+      "title": "The fine print, on the page",
+      "narration": "One model, labelled everywhere: full range, endpoint loss, today's reserve. Concentrated ranges, protocol cuts, rewards, gas, MEV: outside it, and the page says so. History, not a forecast. Not advice.",
+      "on_screen": [
+        "Full-range CPMM \u00b7 endpoint IL \u00b7 now-reserve",
+        "Not modelled: CLMM/DLMM ranges \u00b7 protocol cuts \u00b7 rewards \u00b7 gas/MEV",
+        "Snapshot 2026-12-11T10:28:38Z \u00b7 not financial advice"
+      ],
+      "motion": "Fine-print panel scrolls/pans with key limits highlighting in sync; model formula assembles term by term. Keep text readable, hold last line.",
+      "image": "assets/evidence.png",
+      "data": {
+        "model": "full-range constant-product, endpoint IL, now-reserve share",
+        "windows": [
+          "3h",
+          "24h",
+          "7d",
+          "30d"
+        ],
+        "min_coverage": 0.8,
+        "amber_turnover_per_day": 8,
+        "red_turnover_per_day": 25
+      }
+    },
+    {
+      "id": "close",
+      "start": 138,
+      "end": 146,
+      "title": "Read the lease first",
+      "narration": "Rent Due. No wallet, no key, every number reproducible. Read the lease before you sign it.",
+      "on_screen": [
+        "RENT DUE \u2014 the LP break-even stress test",
+        "Static app \u00b7 audit CLI \u00b7 26 tests \u00b7 keyless refresh",
+        "Data: CoinGecko / GeckoTerminal",
+        "[PARENT: demo + repo URL]"
+      ],
+      "motion": "Bill folds into logo/wordmark, CLI command types in under it, URLs fade in. End on held frame with URLs readable >=2s.",
+      "image": "assets/phone.png",
+      "data": {
+        "cli": "python3 rentdue.py --pool poppy --capital 1000 --window 24h --fee-pct 0.25",
+        "tests": 26
+      }
+    }
+  ]
+}
