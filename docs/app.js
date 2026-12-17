@@ -76,13 +76,19 @@ function sortedBars(pool, key) {
 // (end = last ts + bar seconds), bars starting inside it are taken
 // (24h = 96 bars, 7d = 168), span = end - first bar. A window exists only
 // if the bars actually cover >=80% of it; the actual span is always shown.
+// Same gapped-window rule as the CLI: an internal gap over 3 bars makes the
+// window unavailable, so the page never prices what the audit CLI refuses.
 function windowBars(pool, win) {
   const w = WINDOWS[win], all = sortedBars(pool, w.bars);
-  if (!all.length) return { bars: [], span: 0, available: false, all, end: null };
+  if (!all.length) return { bars: [], span: 0, available: false, gapped: false, all, end: null };
   const end = all[all.length - 1][0] + w.barSeconds;
   const bars = all.filter(b => b[0] >= end - w.seconds);
   const span = bars.length ? end - bars[0][0] : 0;
-  return { bars, span, end, available: bars.length >= 1 && span >= 0.8 * w.seconds, all };
+  let maxGap = 0;
+  for (let i = 1; i < bars.length; i++) maxGap = Math.max(maxGap, bars[i][0] - bars[i - 1][0]);
+  const gapped = maxGap > 3 * w.barSeconds;
+  return { bars, span, end, maxGap, gapped,
+           available: bars.length >= 1 && span >= 0.8 * w.seconds && !gapped, all };
 }
 function compute(pool, win, C, feePct, haircut, costsOn) {
   const { bars, span, available, end } = windowBars(pool, win);
@@ -588,7 +594,9 @@ function refreshWindowButtons() {
     ? `Actual coverage: ${humanSpan(c.span)} across ${c.bars.length} ${WINDOWS[state.window].barLabel} ` +
       `(${utc(c.bars[0][0])} → ${utc(c.end)}). A term is only offered when bars cover ≥80% of it.` +
       (isDrained(pool()) ? ' The bars are evidence only — this pool is drained and is not billed.' : '')
-    : 'This pool has no term with ≥80% bar coverage in the snapshot. Shorter-lived than the lease, so far.');
+    : c.gapped
+      ? 'This term is unavailable: the snapshot bars have a gap over 3 bars inside it, so the audit CLI refuses it too.'
+      : 'This pool has no term with ≥80% bar coverage in the snapshot. Shorter-lived than the lease, so far.');
 }
 function render() {
   const c = current();
