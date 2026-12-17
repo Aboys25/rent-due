@@ -18,7 +18,9 @@ Stdlib only.  Three transports, in this order:
 
 Politeness is not optional: a delay between calls, a hard call cap, and
 HTTP 429 stops the whole run immediately (no retry loop, no working
-around a rate limit).  The snapshot records when it was generated, from
+around a rate limit).  On failure the helper must print a JSON envelope
+{"status": <code>, "error": ...} on stdout or stderr; the parser reads
+the status field, never greps the text for a code.  The snapshot records when it was generated, from
 what, with which parameters, and exactly how many calls it cost.
 
 Curation, stated plainly: four pools that motivated the project are
@@ -70,6 +72,10 @@ BLOCKED = ("http", "www.", ".com", ".fun", ".io", ".xyz", "t.me", "porn",
            "claim", "free$", "scam")
 SYMBOL_OK = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._\-]{0,14}$")
 
+# Keyless pacing: 13s between calls (~4.6/min) — the attic sibling's cadence, above the
+# swagger's ~10 calls/minute floor (6s) with headroom, and under nope's 16s.
+KEYLESS_DELAY_SECONDS = 13.0
+
 
 class RateLimited(RuntimeError):
     pass
@@ -77,6 +83,19 @@ class RateLimited(RuntimeError):
 
 class ApiError(RuntimeError):
     pass
+
+
+def _helper_envelope(stdout, stderr):
+    """The helper's explicit failure envelope {"status": <http code>, "error": ...},
+    on stdout or stderr; None when it printed no envelope (caller falls back to text)."""
+    for text in (stdout, stderr):
+        try:
+            payload = json.loads(text)
+        except (json.JSONDecodeError, TypeError):
+            continue
+        if isinstance(payload, dict) and isinstance(payload.get("status"), int):
+            return payload
+    return None
 
 
 class Client:
@@ -109,11 +128,12 @@ class Client:
             for k, v in params.items():
                 cmd += ["--param", f"{k}={v}"]
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
-            if "429" in (r.stdout + r.stderr) and r.returncode:
-                raise RateLimited(f"HTTP 429 on {path}; stopping, no retry")
             if r.returncode:
-                raise ApiError(f"{path}: helper exit {r.returncode}: "
-                               f"{(r.stdout or r.stderr)[:300]}")
+                envelope = _helper_envelope(r.stdout, r.stderr)
+                if envelope is not None and envelope.get("status") == 429:
+                    raise RateLimited(f"HTTP 429 on {path}; stopping, no retry")
+                detail = (envelope or {}).get("error") or (r.stdout or r.stderr)[:300]
+                raise ApiError(f"{path}: helper exit {r.returncode}: {detail}")
             return json.loads(r.stdout)
         if self.transport == "env":
             url = f"https://pro-api.coingecko.com/api/v3/onchain/{path}"
@@ -259,7 +279,7 @@ def main(argv=None):
     transport = args.transport
     if transport == "auto":
         transport = "helper" if os.environ.get("RENTDUE_CG_HELPER") else "keyless"
-    delay = args.delay if args.delay is not None else (2.1 if transport == "keyless" else 0.3)
+    delay = args.delay if args.delay is not None else (KEYLESS_DELAY_SECONDS if transport == "keyless" else 0.3)
     client = Client(transport, delay, args.cap)
     notes = []
     try:

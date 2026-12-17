@@ -226,7 +226,10 @@ def select_window(bars, window):
     ends at the close of the last bar; bars starting inside the window
     are taken.  Availability is honest: the bars must span >= 80% of
     the nominal window (span = last close - first open), otherwise the
-    window is reported unavailable with what actually exists.
+    window is reported unavailable with what actually exists.  A window
+    with an internal gap larger than 3 bars is unavailable too ("gapped
+    window"): span coverage alone hides bars that are missing in the
+    middle while the endpoints still look complete.
     """
     if window not in WINDOWS:
         raise ValueError(f"unknown window {window!r}; pick from {sorted(WINDOWS)}")
@@ -249,6 +252,13 @@ def select_window(bars, window):
         base["reason"] = (f"bars span {span / 3600:.2f}h of a "
                           f"{seconds / 3600:.0f}h window (< 80%); "
                           "pool is younger than this window")
+        return base
+    gaps = [chosen[i + 1][0] - chosen[i][0] for i in range(len(chosen) - 1)]
+    max_gap = max(gaps, default=0)
+    base["max_gap_seconds"] = max_gap
+    if max_gap > 3 * bar_seconds:
+        base["reason"] = (f"gapped window: largest gap {max_gap / 3600:.2f}h is more than "
+                         f"3x the {bar_seconds}s bar; span coverage hides missing bars")
         return base
     open_price, close_price = chosen[0][1], chosen[-1][2]
     if not (open_price > 0 and close_price > 0):
