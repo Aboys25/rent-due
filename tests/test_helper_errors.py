@@ -23,6 +23,12 @@ if mode == "text429":
 if mode == "env429":
     print(json.dumps({"status": 429, "error": "rate limited"}))
     sys.exit(1)
+if mode == "legacy429":
+    print("HTTP/1.1 429 Too Many Requests", file=sys.stderr)
+    sys.exit(1)
+if mode == "legacy429nover":
+    print("HTTP 429 Too Many Requests", file=sys.stderr)
+    sys.exit(1)
 if mode == "env500":
     print(json.dumps({"status": 500, "error": "boom"}))
     sys.exit(1)
@@ -49,6 +55,18 @@ class TestHelper429(unittest.TestCase):
 
     def test_envelope_status_429_is_rate_limited(self):
         os.environ["HELPER_MODE"] = "env429"
+        with self.assertRaises(rs.RateLimited):
+            self._client().get("networks/solana/pools/x")
+
+    def test_legacy_status_line_429_is_rate_limited(self):
+        # Old helper: text only, but a real HTTP status line (with version),
+        # not an arbitrary "429" in a path/message.
+        os.environ["HELPER_MODE"] = "legacy429"
+        with self.assertRaises(rs.RateLimited):
+            self._client().get("networks/solana/pools/x")
+
+    def test_legacy_no_version_429_with_reason_is_rate_limited(self):
+        os.environ["HELPER_MODE"] = "legacy429nover"
         with self.assertRaises(rs.RateLimited):
             self._client().get("networks/solana/pools/x")
 

@@ -84,11 +84,18 @@ function windowBars(pool, win) {
   const end = all[all.length - 1][0] + w.barSeconds;
   const bars = all.filter(b => b[0] >= end - w.seconds);
   const span = bars.length ? end - bars[0][0] : 0;
-  let maxGap = 0;
-  for (let i = 1; i < bars.length; i++) maxGap = Math.max(maxGap, bars[i][0] - bars[i - 1][0]);
+  // Same eligibility as the Python CLI: an internal gap larger than 3 bars
+  // makes the window unavailable even when the endpoints span >=80%.
+  const gaps = [];
+  for (let i = 1; i < bars.length; i++) gaps.push(bars[i][0] - bars[i - 1][0]);
+  const maxGap = gaps.length ? Math.max(...gaps) : 0;
   const gapped = maxGap > 3 * w.barSeconds;
-  return { bars, span, end, maxGap, gapped,
-           available: bars.length >= 1 && span >= 0.8 * w.seconds && !gapped, all };
+  return { bars, span, end,
+           available: bars.length >= 1 && span >= 0.8 * w.seconds && !gapped,
+           maxGapSeconds: maxGap, all,
+           reason: gapped
+             ? `gapped window: largest gap ${maxGap}s is more than 3x the ${w.barSeconds}s bar`
+             : null };
 }
 function compute(pool, win, C, feePct, haircut, costsOn) {
   const { bars, span, available, end } = windowBars(pool, win);

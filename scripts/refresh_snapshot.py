@@ -98,6 +98,14 @@ def _helper_envelope(stdout, stderr):
     return None
 
 
+# Legacy helper (text only): a genuine 429 is an HTTP status line --
+# "HTTP/1.1 429 ..." or "HTTP 429 Too Many Requests". We do not grep for
+# "429" anywhere: a pool id or path containing 429 must not stop the run.
+LEGACY_HTTP_429_RE = re.compile(
+    r"(?m)^\s*HTTP/(?:\d(?:\.\d)?\s+)?429\b"
+    r"|^\s*HTTP\s+429\s+(?:Too Many Requests|rate[- ]limit)\b")
+
+
 class Client:
     def __init__(self, transport, delay, cap):
         self.transport, self.delay, self.cap = transport, delay, cap
@@ -130,7 +138,9 @@ class Client:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
             if r.returncode:
                 envelope = _helper_envelope(r.stdout, r.stderr)
-                if envelope is not None and envelope.get("status") == 429:
+                legacy_429 = bool(LEGACY_HTTP_429_RE.search(r.stdout or "")
+                                  or LEGACY_HTTP_429_RE.search(r.stderr or ""))
+                if (envelope is not None and envelope.get("status") == 429) or legacy_429:
                     raise RateLimited(f"HTTP 429 on {path}; stopping, no retry")
                 detail = (envelope or {}).get("error") or (r.stdout or r.stderr)[:300]
                 raise ApiError(f"{path}: helper exit {r.returncode}: {detail}")
